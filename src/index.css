@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── 전역 ───────────────────────────────────────────── */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  /* 프레임 바깥(데스크톱) 중립 배경 */
+  background: #e7e2da;
+  font-family: 'Pretendard', system-ui, sans-serif;
+  color: #1c1916;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 숫자 정렬 — 점수·통계 */
+.tabnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 모바일 컨테이너: max-width 430 중앙정렬 */
+.app {
+  max-width: 430px;
+  margin: 0 auto;
+  background: #f6f3ee;
+  min-height: 100dvh;
+  position: relative;
+  box-shadow: 0 0 0 1px rgba(28, 20, 12, 0.04);
+}
+
+/* 컨텐츠 스크롤 영역 — 앱바/탭 사이 */
+.app-scroll {
+  -webkit-overflow-scrolling: touch;
+}
+.app-scroll::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* ── 마이크로 인터랙션 (절제) ─────────────────────────── */
+@keyframes hotam-fade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.anim-fade {
+  animation: hotam-fade 0.15s ease both;
+}
+
+@keyframes hotam-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.28);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.anim-pop {
+  animation: hotam-pop 0.28s ease;
+}
+
+/* 탭/CTA 누름 — scale(0.97) */
+.press {
+  transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+.press:active {
+  transform: scale(0.97);
+}
